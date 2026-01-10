@@ -100,16 +100,16 @@ class SlowShootingStar {
         this.opacity = 0;
         this.fadeIn = true;
 
-        // Diverse colorful shooting stars
+        // Light blue shooting stars
         const colors = [
-            { r: 0, g: 212, b: 255 },      // Cyan
-            { r: 192, g: 132, b: 252 },    // Purple
-            { r: 255, g: 0, b: 110 },      // Pink/Magenta
-            { r: 255, g: 215, b: 0 },      // Gold
-            { r: 124, g: 58, b: 237 },     // Deep Purple
-            { r: 0, g: 255, b: 200 },      // Turquoise
-            { r: 255, g: 120, b: 0 },      // Orange
-            { r: 255, g: 255, b: 255 }     // White
+            { r: 135, g: 206, b: 250 },    // Light Sky Blue
+            { r: 173, g: 216, b: 230 },    // Light Blue
+            { r: 176, g: 224, b: 230 },    // Powder Blue
+            { r: 100, g: 180, b: 255 },    // Light Blue
+            { r: 0, g: 191, b: 255 },      // Deep Sky Blue
+            { r: 135, g: 206, b: 235 },    // Sky Blue
+            { r: 176, g: 196, b: 222 },    // Light Steel Blue
+            { r: 240, g: 248, b: 255 }     // Alice Blue
         ];
         this.color = colors[Math.floor(Math.random() * colors.length)];
     }
@@ -275,6 +275,7 @@ window.addEventListener('scroll', () => {
     const scrolled = window.scrollY;
     const windowHeight = window.innerHeight;
     const galaxyCanvas = document.getElementById('galaxy-canvas');
+    const researchSection = document.querySelector('.research');
 
     // Calculate opacity based on scroll (fades out after first viewport)
     const fadeStart = windowHeight * 0.5;
@@ -286,4 +287,254 @@ window.addEventListener('scroll', () => {
     }
 
     galaxyCanvas.style.opacity = opacity;
+
+    // Dim the research section background when scrolling
+    if (researchSection) {
+        const researchTop = researchSection.offsetTop;
+        const researchHeight = researchSection.offsetHeight;
+
+        // Check if research section is in view
+        if (scrolled + windowHeight * 0.5 >= researchTop && scrolled <= researchTop + researchHeight) {
+            // Calculate how far into the section we've scrolled
+            const sectionProgress = Math.min((scrolled + windowHeight * 0.5 - researchTop) / (windowHeight * 0.3), 1);
+            const darkness = 0.08 + (sectionProgress * 0.12); // Darken from 0.08 to 0.2 (lighter)
+            researchSection.style.background = `rgba(0, 0, 0, ${darkness})`;
+        } else if (scrolled > researchTop + researchHeight) {
+            // Keep it slightly dark after scrolling past
+            researchSection.style.background = 'rgba(0, 0, 0, 0.2)';
+        } else {
+            // Reset before reaching section
+            researchSection.style.background = 'rgba(99, 102, 241, 0.03)';
+        }
+    }
 });
+
+// Portfolio Returns Chart
+const chartCanvas = document.getElementById('returns-canvas');
+if (chartCanvas) {
+    const chartCtx = chartCanvas.getContext('2d');
+
+    // Set canvas size
+    function resizeChart() {
+        chartCanvas.width = chartCanvas.offsetWidth;
+        chartCanvas.height = 400;
+        drawChart();
+    }
+
+    // Timeline: Jan 2024 to Jan 2026 (25 months)
+    const months = ['Jan 24', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan 25', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan 26'];
+
+    // Different inception dates for each asset (null = not yet invested)
+    // BTC: Jan 20, 2024 (index 0) -> +145%
+    const btcData = [0, 8, 15, 22, 35, 42, 50, 55, 48, 62, 75, 90, 105, 95, 100, 110, 118, 128, 135, 140, 142, 144, 145, 145, 145];
+
+    // ETH: Apr 2025 (index 15) -> +18%
+    const ethData = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 5, 8, 10, 12, 14, 15, 16, 17, 18];
+
+    // SOL: Mar 2024 (index 2) -> +95%
+    const solData = [null, null, 0, 8, 18, 28, 35, 42, 35, 52, 65, 78, 85, 75, 80, 85, 88, 92, 93, 94, 94.5, 95, 95, 95, 95];
+
+    // Premium-only assets (blurred)
+    // SUI: Oct 2024 (index 9) -> +180%
+    const suiData = [null, null, null, null, null, null, null, null, null, 0, 25, 55, 85, 72, 95, 115, 135, 150, 162, 170, 175, 178, 180, 180, 180];
+
+    // TSLA: Jan 2025 (index 12) -> +65%
+    const tslaData = [null, null, null, null, null, null, null, null, null, null, null, null, 0, 8, 15, 22, 30, 38, 45, 50, 55, 58, 62, 64, 65];
+
+    // NVDA: Mar 2024 (index 2) -> +120%
+    const nvdaData = [null, null, 0, 10, 22, 35, 45, 55, 48, 65, 78, 90, 98, 92, 98, 105, 110, 115, 117, 118, 119, 119.5, 120, 120, 120];
+
+    // AVAX: May 2024 (index 4) -> +110%
+    const avaxData = [null, null, null, null, 0, 12, 25, 35, 28, 45, 58, 72, 85, 78, 88, 95, 100, 105, 107, 108, 109, 109.5, 110, 110, 110];
+
+    // ONDO: Aug 2024 (index 7) -> +145%
+    const ondoData = [null, null, null, null, null, null, null, 0, 15, 35, 55, 75, 95, 88, 105, 118, 128, 135, 140, 142, 143, 144, 145, 145, 145];
+
+    function drawChart() {
+        const width = chartCanvas.width;
+        const height = chartCanvas.height;
+        const padding = 60;
+        const chartWidth = width - padding * 2;
+        const chartHeight = height - padding * 2;
+
+        // Clear canvas
+        chartCtx.clearRect(0, 0, width, height);
+
+        // Draw grid
+        chartCtx.strokeStyle = 'rgba(0, 212, 255, 0.1)';
+        chartCtx.lineWidth = 1;
+
+        // Horizontal grid lines - 8 lines for better granularity
+        for (let i = 0; i <= 8; i++) {
+            const y = padding + (chartHeight / 8) * i;
+            chartCtx.beginPath();
+            chartCtx.moveTo(padding, y);
+            chartCtx.lineTo(width - padding, y);
+            chartCtx.stroke();
+        }
+
+        // Vertical grid lines
+        const numMonths = months.length - 1;
+        for (let i = 0; i <= numMonths; i++) {
+            const x = padding + (chartWidth / numMonths) * i;
+            chartCtx.beginPath();
+            chartCtx.moveTo(x, padding);
+            chartCtx.lineTo(x, height - padding);
+            chartCtx.stroke();
+        }
+
+        // Linear scale function
+        function getLinearY(value) {
+            // Linear scale from 0% to max (200%)
+            const minValue = 0;
+            const maxValue = 200;
+            const normalizedValue = (value - minValue) / (maxValue - minValue);
+            const y = height - padding - normalizedValue * chartHeight;
+            return y;
+        }
+
+        // Draw lines with null handling (starts from inception) and inception marker
+        function drawLine(data, color, lineWidth, shadow) {
+            chartCtx.strokeStyle = color;
+            chartCtx.lineWidth = lineWidth;
+            chartCtx.shadowColor = shadow;
+            chartCtx.shadowBlur = 15;
+
+            chartCtx.beginPath();
+            let started = false;
+            let inceptionX = null;
+            let inceptionY = null;
+
+            data.forEach((value, index) => {
+                if (value === null) return;
+
+                const x = padding + (chartWidth / (data.length - 1)) * index;
+                const y = getLinearY(value);
+
+                if (!started) {
+                    chartCtx.moveTo(x, y);
+                    started = true;
+                    inceptionX = x;
+                    inceptionY = y;
+                } else {
+                    chartCtx.lineTo(x, y);
+                }
+            });
+            chartCtx.stroke();
+            chartCtx.shadowBlur = 0;
+
+            // Draw inception point marker (circle)
+            if (inceptionX !== null && inceptionY !== null) {
+                // Outer glow
+                chartCtx.beginPath();
+                chartCtx.arc(inceptionX, inceptionY, 8, 0, Math.PI * 2);
+                chartCtx.fillStyle = shadow;
+                chartCtx.fill();
+
+                // Inner circle
+                chartCtx.beginPath();
+                chartCtx.arc(inceptionX, inceptionY, 5, 0, Math.PI * 2);
+                chartCtx.fillStyle = color;
+                chartCtx.fill();
+
+                // White center dot
+                chartCtx.beginPath();
+                chartCtx.arc(inceptionX, inceptionY, 2, 0, Math.PI * 2);
+                chartCtx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                chartCtx.fill();
+            }
+        }
+
+        // Draw BTC (orange)
+        drawLine(btcData, 'rgba(251, 146, 60, 0.9)', 3, 'rgba(251, 146, 60, 0.6)');
+
+        // Draw SOL (purple)
+        drawLine(solData, 'rgba(168, 85, 247, 0.9)', 3, 'rgba(168, 85, 247, 0.6)');
+
+        // Draw ETH (cyan)
+        drawLine(ethData, 'rgba(0, 212, 255, 0.9)', 3, 'rgba(0, 212, 255, 0.6)');
+
+        // Draw premium-only blurred lines
+        function drawBlurredLine(data, color) {
+            chartCtx.strokeStyle = color;
+            chartCtx.lineWidth = 4;
+            chartCtx.filter = 'blur(12px)';
+            chartCtx.globalAlpha = 0.4;
+
+            chartCtx.beginPath();
+            let started = false;
+
+            data.forEach((value, index) => {
+                if (value === null) return;
+
+                const x = padding + (chartWidth / (data.length - 1)) * index;
+                const y = getLinearY(value);
+
+                if (!started) {
+                    chartCtx.moveTo(x, y);
+                    started = true;
+                } else {
+                    chartCtx.lineTo(x, y);
+                }
+            });
+            chartCtx.stroke();
+            chartCtx.filter = 'none';
+            chartCtx.globalAlpha = 1.0;
+        }
+
+        // Draw blurred premium assets
+        drawBlurredLine(suiData, 'rgba(236, 72, 153, 0.7)');  // SUI pink
+        drawBlurredLine(tslaData, 'rgba(239, 68, 68, 0.7)');  // TSLA red
+        drawBlurredLine(nvdaData, 'rgba(118, 185, 0, 0.7)');  // NVDA green
+        drawBlurredLine(avaxData, 'rgba(232, 65, 66, 0.7)');  // AVAX red
+        drawBlurredLine(ondoData, 'rgba(0, 122, 255, 0.7)');  // ONDO blue
+
+        // Draw labels
+        chartCtx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        chartCtx.font = '12px Arial';
+        chartCtx.textAlign = 'center';
+
+        // X-axis labels (months) - show every 3rd month to avoid crowding
+        months.forEach((month, index) => {
+            if (index % 3 === 0 || index === months.length - 1) {
+                const x = padding + (chartWidth / (months.length - 1)) * index;
+                chartCtx.fillText(month, x, height - padding + 25);
+            }
+        });
+
+        // Y-axis labels (percentages) - linear scale matching grid lines
+        chartCtx.textAlign = 'right';
+        const yLabels = [200, 175, 150, 125, 100, 75, 50, 25, 0];
+        yLabels.forEach((value) => {
+            const y = getLinearY(value);
+            chartCtx.fillText(value + '%', padding - 10, y + 5);
+        });
+
+        // Draw asset labels above their lines at the end
+        chartCtx.font = 'bold 12px Arial';
+        chartCtx.textAlign = 'left';
+
+        // BTC label (orange) - at the end of the line
+        const btcEndX = padding + chartWidth;
+        const btcEndY = getLinearY(btcData[btcData.length - 1]);
+        chartCtx.fillStyle = 'rgba(251, 146, 60, 1)';
+        chartCtx.fillText('BTC', btcEndX + 8, btcEndY + 4);
+
+        // SOL label (purple) - at the end of the line
+        const solEndY = getLinearY(solData[solData.length - 1]);
+        chartCtx.fillStyle = 'rgba(168, 85, 247, 1)';
+        chartCtx.fillText('SOL', btcEndX + 8, solEndY + 4);
+
+        // ETH label (cyan) - at the end of the line
+        const ethEndY = getLinearY(ethData[ethData.length - 1]);
+        chartCtx.fillStyle = 'rgba(0, 212, 255, 1)';
+        chartCtx.fillText('ETH', btcEndX + 8, ethEndY + 4);
+
+    }
+
+    // Initial draw
+    resizeChart();
+
+    // Redraw on resize
+    window.addEventListener('resize', resizeChart);
+}

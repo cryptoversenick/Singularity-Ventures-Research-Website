@@ -4,15 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Singularity Ventures - Investing at the Convergence of AI, Robotics & Blockchain</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body>
     <canvas id="galaxy-canvas"></canvas>
 
     <nav class="navbar">
         <div class="container">
-            <div class="logo">
-                <img src="logo.png" alt="Singularity Ventures" class="logo-image rotating-logo">
+            <div class="nav-logo">
+                <img src="logo.png?v=5" alt="Singularity Ventures Logo" class="logo-image">
+                <div class="nav-logo-text">
+                    <span class="logo-line">Singularity</span>
+                    <span class="logo-line">Research</span>
+                </div>
             </div>
             <ul class="nav-links">
                 <li><a href="#research">Research</a></li>
@@ -20,6 +26,9 @@
                 <li><a href="#focus">Focus Areas</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li class="premium-dropdown">
+                    <a href="#premium-reports" class="premium-btn">Premium Reports</a>
+                </li>
             </ul>
         </div>
     </nav>
@@ -29,31 +38,106 @@
             <h1 class="glitch" data-text="Investing in the Singularity">Investing in the Singularity</h1>
             <p class="hero-subtitle">Where AI, Robotics, and Blockchain Converge</p>
             <p class="hero-tagline">To Create a New World</p>
-            <a href="#contact" class="cta-button">Explore</a>
+            <a href="#research" class="cta-button">Explore</a>
         </div>
     </section>
 
     <section id="research" class="research">
         <div class="container">
-            <h2>SV Research</h2>
+            <h2 class="steel-title">Singularity Research</h2>
             <div class="research-content">
                 <p class="research-intro">
-                    Our research division provides cutting-edge insights and analysis on the convergence of exponential technologies.
-                    We publish in-depth reports, market analysis, and thought leadership on the intersection of AI, robotics, and blockchain.
+                    We produce in-depth research covering market analysis, emerging investment opportunities, portfolio positioning, and original thought leadership at the intersection of artificial intelligence, robotics, and blockchain.
                 </p>
                 <div class="research-grid">
                     <div class="research-card">
+                        <div class="research-icon">📊</div>
                         <h4>Market Intelligence</h4>
                         <p>Deep-dive analysis on emerging trends, market dynamics, and investment opportunities in exponential tech sectors.</p>
                     </div>
                     <div class="research-card">
-                        <h4>Technical Reports</h4>
-                        <p>Comprehensive evaluations of breakthrough technologies, protocols, and innovations shaping the future.</p>
+                        <div class="research-icon">💡</div>
+                        <h4>Investment Ideas</h4>
+                        <p>We share investment opportunities as we identify them taking shape, providing early access to breakthrough innovations before they reach mainstream attention.</p>
                     </div>
                     <div class="research-card">
+                        <div class="research-icon">🔬</div>
                         <h4>Convergence Insights</h4>
                         <p>Exclusive research on how AI, robotics, and blockchain technologies are intersecting to create new paradigms.</p>
                     </div>
+                </div>
+                <div class="research-cta">
+                    <a href="#pricing" class="cta-button">View Plans</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="premium-reports" class="premium-reports">
+        <div class="container">
+            <h2 class="premium-reports-title">Premium Reports</h2>
+            <p class="premium-reports-intro">
+                Access exclusive research, market intelligence, and investment opportunities reserved for premium subscribers.
+            </p>
+            <div class="reports-grid">
+                <div class="report-placeholder">
+                    <div class="placeholder-icon">📊</div>
+                    <h3>2026 Market Outlook</h3>
+                    <p>Deep-dive analysis and insights coming soon</p>
+                </div>
+                <div class="report-placeholder">
+                    <div class="placeholder-icon">💡</div>
+                    <h3>New Exponential Investment Opportunities</h3>
+                    <p>Exclusive deal flow and research coming soon</p>
+                </div>
+                <div class="report-placeholder">
+                    <div class="placeholder-icon">🔬</div>
+                    <h3>Future Proofing Yourself in the Age of AI</h3>
+                    <p>AI, Robotics & Blockchain insights coming soon</p>
+                </div>
+            </div>
+            <div class="premium-reports-cta">
+                <p class="cta-text">Subscribe to unlock premium content</p>
+                <a href="#pricing" class="premium-subscribe-btn">Get Premium Access</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>SV Premium Research</h2>
+            <div class="pricing-cards-grid">
+                <div class="pricing-card">
+                    <h3>Premium Access</h3>
+                    <div class="price">
+                        <span class="amount">$49</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Exclusive Investment Opportunities</li>
+                        <li>Deep-Dive Market Intelligence Reports</li>
+                        <li>Convergence Insights On AI, Robotics & Blockchain</li>
+                        <li>Early Access To Breakthrough Innovations</li>
+                        <li>Private Portfolio Updates And Track Record</li>
+                    </ul>
+                    <a href="#contact" class="subscribe-button">Subscribe Now</a>
+                </div>
+                <div class="pricing-card elite">
+                    <div class="elite-badge">INSTITUTIONAL</div>
+                    <h3>Institutional Services</h3>
+                    <div class="price">
+                        <span class="amount">$450</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Everything in Premium Access</li>
+                        <li>Custom Research Tailored To Your Investment Thesis</li>
+                        <li>Direct Deal Flow And Co-Investment Opportunities</li>
+                        <li>Dedicated Analyst Support & Quarterly Strategy Sessions</li>
+                        <li>White-Label Research Reports For LPs</li>
+                        <li>Institutional-Grade Due Diligence & Market Intelligence</li>
+                    </ul>
+                    <a href="#contact" class="subscribe-button elite-button">Request Access</a>
                 </div>
             </div>
         </div>
@@ -70,7 +154,7 @@
                 </p>
                 <p class="mission-text">
                     We focus on identifying and backing early-stage innovations that harness this convergence, positioning
-                    ourselves to capture the outsized value created as these technologies reinforce and accelerate one another.
+                    ourselves to capture the <span class="highlight">largest wealth creation</span> opportunities as these technologies reinforce and accelerate one another.
                 </p>
             </div>
         </div>
@@ -79,26 +163,30 @@
     <section id="focus" class="focus-areas">
         <div class="container">
             <h2>Focus Areas</h2>
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-icon">🤖</div>
-                    <h3>Artificial Intelligence</h3>
-                    <p>Machine learning, neural networks, generative AI, and autonomous systems that push the boundaries of what's possible.</p>
+            <div class="cards-container">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Machine learning, neural networks, generative AI, and autonomous systems that push the boundaries of what's possible.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Robotics</h3>
+                        <p>Advanced automation, humanoid robots, industrial systems, and human-machine interfaces reshaping physical industries.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Blockchain</h3>
+                        <p>Decentralized systems, smart contracts, tokenization, and Web3 infrastructure enabling trustless coordination.</p>
+                    </div>
                 </div>
-                <div class="card">
-                    <div class="card-icon">⚙️</div>
-                    <h3>Robotics</h3>
-                    <p>Advanced automation, humanoid robots, industrial systems, and human-machine interfaces reshaping physical industries.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">⛓️</div>
-                    <h3>Blockchain</h3>
-                    <p>Decentralized systems, smart contracts, tokenization, and Web3 infrastructure enabling trustless coordination.</p>
-                </div>
-                <div class="card convergence">
-                    <div class="card-icon">✨</div>
-                    <h3>The Convergence</h3>
-                    <p>AI-powered decentralized robotics, blockchain-secured autonomous agents, and intelligent distributed systems.</p>
+                <div class="bottom-card">
+                    <div class="card convergence">
+                        <div class="card-icon"></div>
+                        <h3>The Convergence</h3>
+                        <p>The convergence of AI, robotics, and blockchain will fundamentally reshape how the world produces, coordinates, and creates value.<br>We invest in this exponential shift to position our portfolio for the next generation of technology-driven wealth creation.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -119,6 +207,92 @@
                 <div class="thesis-item">
                     <h4>Strategic Value</h4>
                     <p>Beyond capital, we provide deep technical expertise and network access</p>
+                </div>
+            </div>
+
+            <div class="portfolio-dashboard">
+                <h3 class="dashboard-title">Open Positions</h3>
+                <div class="positions-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Inception</th>
+                                <th>Cumulative Return</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="asset-cell">
+                                    <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.svg" alt="BTC" class="crypto-logo">
+                                    <span class="asset-name">BTC</span>
+                                </td>
+                                <td>Jan 20, 2024</td>
+                                <td class="return-positive">+145%</td>
+                            </tr>
+                            <tr>
+                                <td class="asset-cell">
+                                    <img src="https://cryptologos.cc/logos/ethereum-eth-logo.svg" alt="ETH" class="crypto-logo">
+                                    <span class="asset-name">ETH</span>
+                                </td>
+                                <td>Apr 1, 2025</td>
+                                <td class="return-positive">+18%</td>
+                            </tr>
+                            <tr>
+                                <td class="asset-cell">
+                                    <img src="https://cryptologos.cc/logos/solana-sol-logo.svg" alt="SOL" class="crypto-logo">
+                                    <span class="asset-name">SOL</span>
+                                </td>
+                                <td>Mar 1, 2024</td>
+                                <td class="return-positive">+95%</td>
+                            </tr>
+                            <tr class="premium-row">
+                                <td class="asset-cell">
+                                    <span class="asset-name blurred">????</span>
+                                    <span class="premium-badge-small">PREMIUM</span>
+                                </td>
+                                <td class="blurred">??? ??, ????</td>
+                                <td class="return-positive blurred">+???%</td>
+                            </tr>
+                            <tr class="premium-row">
+                                <td class="asset-cell">
+                                    <span class="asset-name blurred">????</span>
+                                    <span class="premium-badge-small">PREMIUM</span>
+                                </td>
+                                <td class="blurred">??? ??, ????</td>
+                                <td class="return-positive blurred">+???%</td>
+                            </tr>
+                            <tr class="premium-row">
+                                <td class="asset-cell">
+                                    <span class="asset-name blurred">????</span>
+                                    <span class="premium-badge-small">PREMIUM</span>
+                                </td>
+                                <td class="blurred">??? ??, ????</td>
+                                <td class="return-positive blurred">+???%</td>
+                            </tr>
+                            <tr class="premium-row">
+                                <td class="asset-cell">
+                                    <span class="asset-name blurred">????</span>
+                                    <span class="premium-badge-small">PREMIUM</span>
+                                </td>
+                                <td class="blurred">??? ??, ????</td>
+                                <td class="return-positive blurred">+???%</td>
+                            </tr>
+                            <tr class="premium-row">
+                                <td class="asset-cell">
+                                    <span class="asset-name blurred">????</span>
+                                    <span class="premium-badge-small">PREMIUM</span>
+                                </td>
+                                <td class="blurred">??? ??, ????</td>
+                                <td class="return-positive blurred">+???%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="returns-chart">
+                    <h4 class="chart-title">Cumulative Returns</h4>
+                    <canvas id="returns-canvas"></canvas>
                 </div>
             </div>
         </div>
