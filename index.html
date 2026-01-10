@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singularity Ventures - Investing at the Convergence of AI, Robotics & Blockchain</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="galaxy-canvas"></canvas>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <svg class="logo-icon rotating-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Glowing gradient for orbs -->
+                        <radialGradient id="orbGradient1">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="70%" style="stop-color:#00d4ff;stop-opacity:0.6" />
+                            <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0" />
+                        </radialGradient>
+
+                        <radialGradient id="orbGradient2">
+                            <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+                            <stop offset="70%" style="stop-color:#7c3aed;stop-opacity:0.6" />
+                            <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0" />
+                        </radialGradient>
+
+                        <radialGradient id="orbGradient3">
+                            <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+                            <stop offset="70%" style="stop-color:#ff006e;stop-opacity:0.6" />
+                            <stop offset="100%" style="stop-color:#ff006e;stop-opacity:0" />
+                        </radialGradient>
+
+                        <!-- Center glow -->
+                        <radialGradient id="centerGlow">
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#00d4ff;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0" />
+                        </radialGradient>
+
+                        <!-- Ring gradient -->
+                        <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.8" />
+                            <stop offset="50%" style="stop-color:#7c3aed;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.8" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Central glow that pulses -->
+                    <circle cx="50" cy="50" r="25" fill="url(#centerGlow)" opacity="0.2">
+                        <animate attributeName="r" values="25;30;25" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.2;0.35;0.2" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+
+                    <!-- Outer rotating ring -->
+                    <g class="rotating-ring">
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="url(#ringGradient)" stroke-width="1.5" opacity="0.4" stroke-dasharray="8 4"/>
+                        <circle cx="50" cy="50" r="38" fill="none" stroke="url(#ringGradient)" stroke-width="0.5" opacity="0.2"/>
+                    </g>
+
+                    <!-- Three orbiting elements representing AI, Robotics, Blockchain -->
+                    <g class="orbiting-elements">
+                        <!-- Orb 1 - Top (AI) -->
+                        <circle cx="50" cy="15" r="4" fill="url(#orbGradient1)">
+                            <animate attributeName="r" values="4;5;4" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="50" cy="15" r="7" fill="url(#orbGradient1)" opacity="0.3"/>
+
+                        <!-- Orb 2 - Bottom Right (Robotics) -->
+                        <circle cx="80" cy="65" r="4" fill="url(#orbGradient2)">
+                            <animate attributeName="r" values="4;5;4" dur="2.3s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="80" cy="65" r="7" fill="url(#orbGradient2)" opacity="0.3"/>
+
+                        <!-- Orb 3 - Bottom Left (Blockchain) -->
+                        <circle cx="20" cy="65" r="4" fill="url(#orbGradient3)">
+                            <animate attributeName="r" values="4;5;4" dur="2.7s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="20" cy="65" r="7" fill="url(#orbGradient3)" opacity="0.3"/>
+                    </g>
+
+                    <!-- Center core - the singularity -->
+                    <circle cx="50" cy="50" r="6" fill="#ffffff" opacity="0.9"/>
+                    <circle cx="50" cy="50" r="4" fill="url(#centerGlow)">
+                        <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+
+                    <!-- Connection lines to center -->
+                    <g class="connection-lines" opacity="0.3">
+                        <line x1="50" y1="15" x2="50" y2="50" stroke="url(#ringGradient)" stroke-width="0.5"/>
+                        <line x1="80" y1="65" x2="50" y2="50" stroke="url(#ringGradient)" stroke-width="0.5"/>
+                        <line x1="20" y1="65" x2="50" y2="50" stroke="url(#ringGradient)" stroke-width="0.5"/>
+                    </g>
+                </svg>
+                <span class="logo-text">Singularity Ventures</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#research">Research</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#focus">Focus Areas</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="glitch" data-text="Investing in the Singularity">Investing in the Singularity</h1>
+            <p class="hero-subtitle">Where AI, Robotics, and Blockchain Converge</p>
+            <p class="hero-tagline">To Create a New World</p>
+            <a href="#contact" class="cta-button">Explore</a>
+        </div>
+    </section>
+
+    <section id="research" class="research">
+        <div class="container">
+            <h2>SV Research</h2>
+            <div class="research-content">
+                <p class="research-intro">
+                    Our research division provides cutting-edge insights and analysis on the convergence of exponential technologies.
+                    We publish in-depth reports, market analysis, and thought leadership on the intersection of AI, robotics, and blockchain.
+                </p>
+                <div class="research-grid">
+                    <div class="research-card">
+                        <h4>Market Intelligence</h4>
+                        <p>Deep-dive analysis on emerging trends, market dynamics, and investment opportunities in exponential tech sectors.</p>
+                    </div>
+                    <div class="research-card">
+                        <h4>Technical Reports</h4>
+                        <p>Comprehensive evaluations of breakthrough technologies, protocols, and innovations shaping the future.</p>
+                    </div>
+                    <div class="research-card">
+                        <h4>Convergence Insights</h4>
+                        <p>Exclusive research on how AI, robotics, and blockchain technologies are intersecting to create new paradigms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="mission">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <div class="mission-content">
+                <p class="mission-text">
+                    Singularity Ventures invests at the intersection of <span class="highlight">artificial intelligence</span>,
+                    <span class="highlight">robotics</span>, and <span class="highlight">blockchain</span> — three exponential
+                    technologies that are rapidly converging into what we call the Singularity.
+                </p>
+                <p class="mission-text">
+                    We focus on identifying and backing early-stage innovations that harness this convergence, positioning
+                    ourselves to capture the outsized value created as these technologies reinforce and accelerate one another.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="focus" class="focus-areas">
+        <div class="container">
+            <h2>Focus Areas</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Machine learning, neural networks, generative AI, and autonomous systems that push the boundaries of what's possible.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Robotics</h3>
+                    <p>Advanced automation, humanoid robots, industrial systems, and human-machine interfaces reshaping physical industries.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⛓️</div>
+                    <h3>Blockchain</h3>
+                    <p>Decentralized systems, smart contracts, tokenization, and Web3 infrastructure enabling trustless coordination.</p>
+                </div>
+                <div class="card convergence">
+                    <div class="card-icon">✨</div>
+                    <h3>The Convergence</h3>
+                    <p>AI-powered decentralized robotics, blockchain-secured autonomous agents, and intelligent distributed systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2>Investment Thesis</h2>
+            <div class="thesis-grid">
+                <div class="thesis-item">
+                    <h4>Early Stage Focus</h4>
+                    <p>We invest in Seed and Series A companies with breakthrough technologies</p>
+                </div>
+                <div class="thesis-item">
+                    <h4>Exponential Growth</h4>
+                    <p>Targeting markets experiencing compound technological acceleration</p>
+                </div>
+                <div class="thesis-item">
+                    <h4>Strategic Value</h4>
+                    <p>Beyond capital, we provide deep technical expertise and network access</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Connect With Us</h2>
+            <p class="contact-intro">Building the future? We want to hear from you.</p>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Company" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Tell us about your vision" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Submit</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Singularity Ventures. Investing in the convergence.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
