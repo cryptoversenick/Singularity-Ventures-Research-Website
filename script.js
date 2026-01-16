@@ -324,38 +324,21 @@ if (chartCanvas) {
     // Timeline: Jan 2024 to Jan 2026 (25 months)
     const months = ['Jan 24', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan 25', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan 26'];
 
-    // Different inception dates for each asset (null = not yet invested)
-    // BTC: Jan 20, 2024 (index 0) -> +145%
-    const btcData = [0, 8, 15, 22, 35, 42, 50, 55, 48, 62, 75, 90, 105, 95, 100, 110, 118, 128, 135, 140, 142, 144, 145, 145, 145];
+    // Singularity Portfolio: ~96% cumulative return (48% annual avg over 2 years)
+    const portfolioData = [0, 5, 12, 18, 28, 35, 42, 48, 40, 55, 65, 75, 82, 72, 78, 85, 88, 92, 94, 95, 95.5, 96, 96, 96, 96];
 
-    // ETH: Apr 2025 (index 15) -> +18%
-    const ethData = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 5, 8, 10, 12, 14, 15, 16, 17, 18];
-
-    // SOL: Mar 2024 (index 2) -> +95%
-    const solData = [null, null, 0, 8, 18, 28, 35, 42, 35, 52, 65, 78, 85, 75, 80, 85, 88, 92, 93, 94, 94.5, 95, 95, 95, 95];
-
-    // Premium-only assets (blurred)
-    // SUI: Oct 2024 (index 9) -> +180%
-    const suiData = [null, null, null, null, null, null, null, null, null, 0, 25, 55, 85, 72, 95, 115, 135, 150, 162, 170, 175, 178, 180, 180, 180];
-
-    // TSLA: Jan 2025 (index 12) -> +65%
-    const tslaData = [null, null, null, null, null, null, null, null, null, null, null, null, 0, 8, 15, 22, 30, 38, 45, 50, 55, 58, 62, 64, 65];
-
-    // NVDA: Mar 2024 (index 2) -> +120%
-    const nvdaData = [null, null, 0, 10, 22, 35, 45, 55, 48, 65, 78, 90, 98, 92, 98, 105, 110, 115, 117, 118, 119, 119.5, 120, 120, 120];
-
-    // AVAX: May 2024 (index 4) -> +110%
-    const avaxData = [null, null, null, null, 0, 12, 25, 35, 28, 45, 58, 72, 85, 78, 88, 95, 100, 105, 107, 108, 109, 109.5, 110, 110, 110];
-
-    // ONDO: Aug 2024 (index 7) -> +145%
-    const ondoData = [null, null, null, null, null, null, null, 0, 15, 35, 55, 75, 95, 88, 105, 118, 128, 135, 140, 142, 143, 144, 145, 145, 145];
+    // S&P 500: ~25% cumulative return over 2 years (avg ~12% annual)
+    const sp500Data = [0, 1, 2, 3, 5, 6, 7, 9, 6, 8, 10, 12, 14, 11, 13, 15, 17, 19, 21, 22, 23, 24, 24.5, 25, 25];
 
     function drawChart() {
         const width = chartCanvas.width;
         const height = chartCanvas.height;
-        const padding = 60;
-        const chartWidth = width - padding * 2;
-        const chartHeight = height - padding * 2;
+        const paddingLeft = 60;
+        const paddingRight = 100; // More space for labels
+        const paddingTop = 60;
+        const paddingBottom = 60;
+        const chartWidth = width - paddingLeft - paddingRight;
+        const chartHeight = height - paddingTop - paddingBottom;
 
         // Clear canvas
         chartCtx.clearRect(0, 0, width, height);
@@ -366,30 +349,30 @@ if (chartCanvas) {
 
         // Horizontal grid lines - 8 lines for better granularity
         for (let i = 0; i <= 8; i++) {
-            const y = padding + (chartHeight / 8) * i;
+            const y = paddingTop + (chartHeight / 8) * i;
             chartCtx.beginPath();
-            chartCtx.moveTo(padding, y);
-            chartCtx.lineTo(width - padding, y);
+            chartCtx.moveTo(paddingLeft, y);
+            chartCtx.lineTo(width - paddingRight, y);
             chartCtx.stroke();
         }
 
         // Vertical grid lines
         const numMonths = months.length - 1;
         for (let i = 0; i <= numMonths; i++) {
-            const x = padding + (chartWidth / numMonths) * i;
+            const x = paddingLeft + (chartWidth / numMonths) * i;
             chartCtx.beginPath();
-            chartCtx.moveTo(x, padding);
-            chartCtx.lineTo(x, height - padding);
+            chartCtx.moveTo(x, paddingTop);
+            chartCtx.lineTo(x, height - paddingBottom);
             chartCtx.stroke();
         }
 
         // Linear scale function
         function getLinearY(value) {
-            // Linear scale from 0% to max (200%)
+            // Linear scale from 0% to max (120%)
             const minValue = 0;
-            const maxValue = 200;
+            const maxValue = 120;
             const normalizedValue = (value - minValue) / (maxValue - minValue);
-            const y = height - padding - normalizedValue * chartHeight;
+            const y = height - paddingBottom - normalizedValue * chartHeight;
             return y;
         }
 
@@ -408,7 +391,7 @@ if (chartCanvas) {
             data.forEach((value, index) => {
                 if (value === null) return;
 
-                const x = padding + (chartWidth / (data.length - 1)) * index;
+                const x = paddingLeft + (chartWidth / (data.length - 1)) * index;
                 const y = getLinearY(value);
 
                 if (!started) {
@@ -445,49 +428,29 @@ if (chartCanvas) {
             }
         }
 
-        // Draw BTC (orange)
-        drawLine(btcData, 'rgba(251, 146, 60, 0.9)', 3, 'rgba(251, 146, 60, 0.6)');
+        // Draw S&P 500 (gray/white - dashed line)
+        chartCtx.strokeStyle = 'rgba(156, 163, 175, 0.8)';
+        chartCtx.lineWidth = 2;
+        chartCtx.setLineDash([8, 4]);
+        chartCtx.shadowColor = 'rgba(156, 163, 175, 0.4)';
+        chartCtx.shadowBlur = 10;
 
-        // Draw SOL (purple)
-        drawLine(solData, 'rgba(168, 85, 247, 0.9)', 3, 'rgba(168, 85, 247, 0.6)');
+        chartCtx.beginPath();
+        sp500Data.forEach((value, index) => {
+            const x = paddingLeft + (chartWidth / (sp500Data.length - 1)) * index;
+            const y = getLinearY(value);
+            if (index === 0) {
+                chartCtx.moveTo(x, y);
+            } else {
+                chartCtx.lineTo(x, y);
+            }
+        });
+        chartCtx.stroke();
+        chartCtx.setLineDash([]);
+        chartCtx.shadowBlur = 0;
 
-        // Draw ETH (cyan)
-        drawLine(ethData, 'rgba(0, 212, 255, 0.9)', 3, 'rgba(0, 212, 255, 0.6)');
-
-        // Draw premium-only blurred lines
-        function drawBlurredLine(data, color) {
-            chartCtx.strokeStyle = color;
-            chartCtx.lineWidth = 4;
-            chartCtx.filter = 'blur(12px)';
-            chartCtx.globalAlpha = 0.4;
-
-            chartCtx.beginPath();
-            let started = false;
-
-            data.forEach((value, index) => {
-                if (value === null) return;
-
-                const x = padding + (chartWidth / (data.length - 1)) * index;
-                const y = getLinearY(value);
-
-                if (!started) {
-                    chartCtx.moveTo(x, y);
-                    started = true;
-                } else {
-                    chartCtx.lineTo(x, y);
-                }
-            });
-            chartCtx.stroke();
-            chartCtx.filter = 'none';
-            chartCtx.globalAlpha = 1.0;
-        }
-
-        // Draw blurred premium assets
-        drawBlurredLine(suiData, 'rgba(236, 72, 153, 0.7)');  // SUI pink
-        drawBlurredLine(tslaData, 'rgba(239, 68, 68, 0.7)');  // TSLA red
-        drawBlurredLine(nvdaData, 'rgba(118, 185, 0, 0.7)');  // NVDA green
-        drawBlurredLine(avaxData, 'rgba(232, 65, 66, 0.7)');  // AVAX red
-        drawBlurredLine(ondoData, 'rgba(0, 122, 255, 0.7)');  // ONDO blue
+        // Draw Singularity Portfolio (gradient cyan to purple - thick line)
+        drawLine(portfolioData, 'rgba(16, 185, 129, 0.95)', 4, 'rgba(16, 185, 129, 0.6)');
 
         // Draw labels
         chartCtx.fillStyle = 'rgba(255, 255, 255, 0.7)';
@@ -497,38 +460,33 @@ if (chartCanvas) {
         // X-axis labels (months) - show every 3rd month to avoid crowding
         months.forEach((month, index) => {
             if (index % 3 === 0 || index === months.length - 1) {
-                const x = padding + (chartWidth / (months.length - 1)) * index;
-                chartCtx.fillText(month, x, height - padding + 25);
+                const x = paddingLeft + (chartWidth / (months.length - 1)) * index;
+                chartCtx.fillText(month, x, height - paddingBottom + 25);
             }
         });
 
         // Y-axis labels (percentages) - linear scale matching grid lines
         chartCtx.textAlign = 'right';
-        const yLabels = [200, 175, 150, 125, 100, 75, 50, 25, 0];
+        const yLabels = [120, 105, 90, 75, 60, 45, 30, 15, 0];
         yLabels.forEach((value) => {
             const y = getLinearY(value);
-            chartCtx.fillText(value + '%', padding - 10, y + 5);
+            chartCtx.fillText(value + '%', paddingLeft - 10, y + 5);
         });
 
-        // Draw asset labels above their lines at the end
-        chartCtx.font = 'bold 12px Arial';
+        // Draw labels at the end of lines
+        chartCtx.font = 'bold 14px Arial';
         chartCtx.textAlign = 'left';
+        const endX = paddingLeft + chartWidth;
 
-        // BTC label (orange) - at the end of the line
-        const btcEndX = padding + chartWidth;
-        const btcEndY = getLinearY(btcData[btcData.length - 1]);
-        chartCtx.fillStyle = 'rgba(251, 146, 60, 1)';
-        chartCtx.fillText('BTC', btcEndX + 8, btcEndY + 4);
+        // Singularity Portfolio label (green)
+        const portfolioEndY = getLinearY(portfolioData[portfolioData.length - 1]);
+        chartCtx.fillStyle = 'rgba(16, 185, 129, 1)';
+        chartCtx.fillText('Singularity', endX + 10, portfolioEndY + 5);
 
-        // SOL label (purple) - at the end of the line
-        const solEndY = getLinearY(solData[solData.length - 1]);
-        chartCtx.fillStyle = 'rgba(168, 85, 247, 1)';
-        chartCtx.fillText('SOL', btcEndX + 8, solEndY + 4);
-
-        // ETH label (cyan) - at the end of the line
-        const ethEndY = getLinearY(ethData[ethData.length - 1]);
-        chartCtx.fillStyle = 'rgba(0, 212, 255, 1)';
-        chartCtx.fillText('ETH', btcEndX + 8, ethEndY + 4);
+        // S&P 500 label (gray)
+        const sp500EndY = getLinearY(sp500Data[sp500Data.length - 1]);
+        chartCtx.fillStyle = 'rgba(156, 163, 175, 1)';
+        chartCtx.fillText('S&P 500', endX + 10, sp500EndY + 5);
 
     }
 
@@ -537,4 +495,331 @@ if (chartCanvas) {
 
     // Redraw on resize
     window.addEventListener('resize', resizeChart);
+}
+
+// Count-up animation for stats
+function animateCountUp() {
+    const statValue = document.querySelector('.stat-value');
+    if (!statValue) return;
+
+    const targetValue = 48;
+    const duration = 800; // 800ms - extremely fast
+    let hasAnimated = false;
+    let animationStart = null;
+
+    function countUp(currentTime) {
+        if (!animationStart) animationStart = currentTime;
+        const elapsed = currentTime - animationStart;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Ease out cubic for smooth finish
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const currentValue = Math.round(easeOut * targetValue);
+
+        statValue.textContent = '+' + currentValue + '%';
+
+        if (progress < 1) {
+            requestAnimationFrame(countUp);
+        }
+    }
+
+    // Intersection Observer to trigger on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !hasAnimated) {
+                hasAnimated = true;
+                animationStart = null;
+                statValue.textContent = '+0%';
+                requestAnimationFrame(countUp);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    observer.observe(statValue);
+}
+
+// Initialize count-up animation
+animateCountUp();
+
+// Premium Card Flip & Singularity Explosion
+const flipCard = document.getElementById('premium-flip-card');
+const flipTrigger = document.getElementById('flip-trigger');
+const flipBack = document.getElementById('flip-back');
+const flipSignupForm = document.getElementById('flip-signup-form');
+const explosionCanvas = document.getElementById('singularity-explosion');
+
+if (flipCard && flipTrigger && explosionCanvas) {
+    const expCtx = explosionCanvas.getContext('2d');
+    let particles = [];
+    let explosionActive = false;
+
+    // Resize explosion canvas
+    function resizeExplosionCanvas() {
+        explosionCanvas.width = flipCard.offsetWidth;
+        explosionCanvas.height = flipCard.offsetHeight;
+    }
+    resizeExplosionCanvas();
+    window.addEventListener('resize', resizeExplosionCanvas);
+
+    // Flip to back
+    flipTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        flipCard.classList.add('flipped');
+    });
+
+    // Flip to front
+    flipBack.addEventListener('click', () => {
+        flipCard.classList.remove('flipped');
+    });
+
+    // Particle class for singularity explosion
+    class ExplosionParticle {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.originX = x;
+            this.originY = y;
+
+            // Random angle for explosion direction
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 8 + 3;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed;
+
+            this.size = Math.random() * 4 + 1;
+            this.life = 1;
+            this.decay = Math.random() * 0.015 + 0.008;
+
+            // Light blue color palette
+            const colors = [
+                { r: 0, g: 212, b: 255 },     // Cyan
+                { r: 135, g: 206, b: 250 },   // Light Sky Blue
+                { r: 173, g: 216, b: 230 },   // Light Blue
+                { r: 100, g: 200, b: 255 },   // Bright Light Blue
+                { r: 200, g: 230, b: 255 },   // Pale Blue
+                { r: 124, g: 58, b: 237 },    // Purple accent
+                { r: 255, g: 255, b: 255 }    // White core
+            ];
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+
+            // Trail
+            this.trail = [];
+            this.maxTrail = 5;
+        }
+
+        update() {
+            // Store trail position
+            this.trail.push({ x: this.x, y: this.y, life: this.life });
+            if (this.trail.length > this.maxTrail) {
+                this.trail.shift();
+            }
+
+            // Slow down and drift
+            this.vx *= 0.98;
+            this.vy *= 0.98;
+
+            this.x += this.vx;
+            this.y += this.vy;
+
+            this.life -= this.decay;
+        }
+
+        draw(ctx) {
+            // Draw trail
+            this.trail.forEach((point, index) => {
+                const trailAlpha = (index / this.maxTrail) * point.life * 0.5;
+                const trailSize = this.size * (index / this.maxTrail);
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, trailSize, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${trailAlpha})`;
+                ctx.fill();
+            });
+
+            // Draw glow
+            const gradient = ctx.createRadialGradient(
+                this.x, this.y, 0,
+                this.x, this.y, this.size * 3
+            );
+            gradient.addColorStop(0, `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${this.life})`);
+            gradient.addColorStop(0.5, `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${this.life * 0.3})`);
+            gradient.addColorStop(1, `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, 0)`);
+
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Draw core
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${this.life})`;
+            ctx.fill();
+        }
+    }
+
+    // Ring wave class
+    class RingWave {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.radius = 0;
+            this.maxRadius = Math.max(explosionCanvas.width, explosionCanvas.height);
+            this.life = 1;
+            this.speed = 6;
+        }
+
+        update() {
+            this.radius += this.speed;
+            this.life = 1 - (this.radius / this.maxRadius);
+        }
+
+        draw(ctx) {
+            if (this.life <= 0) return;
+
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(0, 212, 255, ${this.life * 0.6})`;
+            ctx.lineWidth = 3 * this.life;
+            ctx.stroke();
+
+            // Inner glow ring
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius * 0.95, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(135, 206, 250, ${this.life * 0.3})`;
+            ctx.lineWidth = 8 * this.life;
+            ctx.stroke();
+        }
+    }
+
+    let rings = [];
+
+    function triggerExplosion() {
+        explosionActive = true;
+        particles = [];
+        rings = [];
+        explosionCanvas.classList.add('active');
+
+        const centerX = explosionCanvas.width / 2;
+        const centerY = explosionCanvas.height / 2;
+
+        // Create particles
+        for (let i = 0; i < 150; i++) {
+            particles.push(new ExplosionParticle(centerX, centerY));
+        }
+
+        // Create expanding rings
+        for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+                rings.push(new RingWave(centerX, centerY));
+            }, i * 150);
+        }
+
+        animateExplosion();
+    }
+
+    function animateExplosion() {
+        if (!explosionActive) return;
+
+        expCtx.clearRect(0, 0, explosionCanvas.width, explosionCanvas.height);
+
+        // Update and draw rings
+        rings = rings.filter(ring => ring.life > 0);
+        rings.forEach(ring => {
+            ring.update();
+            ring.draw(expCtx);
+        });
+
+        // Update and draw particles
+        particles = particles.filter(p => p.life > 0);
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw(expCtx);
+        });
+
+        // Continue animation or end
+        if (particles.length > 0 || rings.length > 0) {
+            requestAnimationFrame(animateExplosion);
+        } else {
+            explosionActive = false;
+            explosionCanvas.classList.remove('active');
+        }
+    }
+
+    // Handle flip form submission
+    flipSignupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = flipSignupForm.querySelector('.flip-submit-btn');
+        const originalText = submitBtn.textContent;
+
+        // Trigger explosion
+        triggerExplosion();
+
+        // Show success state
+        submitBtn.textContent = 'Welcome!';
+        submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+
+        setTimeout(() => {
+            flipCard.classList.remove('flipped');
+            flipSignupForm.reset();
+            submitBtn.textContent = originalText;
+            submitBtn.style.background = '';
+        }, 2500);
+    });
+}
+
+// Email Signup Popup
+const signupBtn = document.getElementById('signup-btn');
+const signupPopup = document.getElementById('signup-popup');
+const popupClose = document.getElementById('popup-close');
+const signupForm = document.getElementById('signup-form');
+
+if (signupBtn && signupPopup) {
+    // Open popup
+    signupBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        signupPopup.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+
+    // Close popup with X button
+    popupClose.addEventListener('click', () => {
+        signupPopup.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    // Close popup when clicking overlay
+    signupPopup.addEventListener('click', (e) => {
+        if (e.target === signupPopup) {
+            signupPopup.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Close popup with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && signupPopup.classList.contains('active')) {
+            signupPopup.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Handle form submission
+    signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('signup-email').value;
+        const submitBtn = signupForm.querySelector('.popup-submit');
+        const originalText = submitBtn.textContent;
+
+        // Show success state
+        submitBtn.textContent = 'Subscribed!';
+        submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+
+        setTimeout(() => {
+            signupPopup.classList.remove('active');
+            document.body.style.overflow = '';
+            signupForm.reset();
+            submitBtn.textContent = originalText;
+            submitBtn.style.background = '';
+        }, 2000);
+    });
 }

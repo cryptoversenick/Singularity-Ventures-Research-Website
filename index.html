@@ -6,7 +6,7 @@
     <title>Singularity Ventures - Investing at the Convergence of AI, Robotics & Blockchain</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=48">
+    <link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
     <canvas id="galaxy-canvas"></canvas>
@@ -47,21 +47,55 @@
             <h2 class="steel-title">Singularity Research</h2>
             <div class="research-content">
                 <p class="research-intro">
-                    We produce in-depth research covering market analysis, emerging investment opportunities, portfolio positioning, and original thought leadership at the intersection of artificial intelligence, robotics, and blockchain.
+                    We produce in-depth research on <span class="highlight">Market Analysis</span>, <span class="highlight">Investment Opportunities</span>, and <span class="highlight">Portfolio Positioning</span> across AI, robotics, and blockchain to capture the <span class="highlight">largest wealth creation</span> of the coming decade.
                 </p>
                 <div class="research-grid">
                     <div class="research-card">
-                        <div class="research-icon">📊</div>
+                        <div class="research-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="iconGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00d4ff"/>
+                                        <stop offset="100%" style="stop-color:#7c3aed"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M3 3v18h18" stroke="url(#iconGradient1)" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M7 14l4-4 4 4 5-6" stroke="url(#iconGradient1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                         <h4>Market Intelligence</h4>
                         <p>Deep-dive analysis on emerging trends, market dynamics, and investment opportunities in exponential tech sectors.</p>
                     </div>
                     <div class="research-card">
-                        <div class="research-icon">💡</div>
+                        <div class="research-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="iconGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00d4ff"/>
+                                        <stop offset="100%" style="stop-color:#7c3aed"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2L8 10h8l-4 12 8-14h-8l4-6z" stroke="url(#iconGradient2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                         <h4>Investment Ideas</h4>
                         <p>We share investment opportunities as we identify them taking shape, providing early access to breakthrough innovations before they reach mainstream attention.</p>
                     </div>
                     <div class="research-card">
-                        <div class="research-icon">🔬</div>
+                        <div class="research-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="iconGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00d4ff"/>
+                                        <stop offset="100%" style="stop-color:#7c3aed"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="6" cy="12" r="4" stroke="url(#iconGradient3)" stroke-width="2"/>
+                                <circle cx="18" cy="12" r="4" stroke="url(#iconGradient3)" stroke-width="2"/>
+                                <circle cx="12" cy="6" r="4" stroke="url(#iconGradient3)" stroke-width="2"/>
+                                <path d="M9 9l6 0M9 15l6 0M12 10v2" stroke="url(#iconGradient3)" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
                         <h4>Convergence Insights</h4>
                         <p>Exclusive research on how AI, robotics, and blockchain technologies are intersecting to create new paradigms.</p>
                     </div>
@@ -96,22 +130,34 @@
                     <p>AI, Robotics & Blockchain insights coming soon</p>
                 </div>
             </div>
-            <div class="premium-reports-cta">
-                <p class="cta-text">Subscribe to unlock premium content</p>
-                <a href="#pricing" class="premium-subscribe-btn">Get Premium Access</a>
+            <div class="premium-reports-cta flip-card" id="premium-flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <p class="cta-text">Subscribe to unlock premium content</p>
+                        <button class="premium-subscribe-btn" id="flip-trigger">Get Premium Access</button>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3 class="flip-back-title">Join Singularity Research</h3>
+                        <form id="flip-signup-form" class="flip-form">
+                            <input type="email" id="flip-email" placeholder="Enter your email" required>
+                            <button type="submit" class="flip-submit-btn">Join</button>
+                        </form>
+                        <button class="flip-back-btn" id="flip-back">&larr; Back</button>
+                    </div>
+                </div>
+                <canvas id="singularity-explosion" class="explosion-canvas"></canvas>
             </div>
         </div>
     </section>
 
     <section id="pricing" class="pricing">
         <div class="container">
-            <h2>SV Premium Research</h2>
+            <h2>Premium Research</h2>
             <div class="pricing-cards-grid">
                 <div class="pricing-card">
                     <h3>Premium Access</h3>
                     <div class="price">
-                        <span class="amount">$49</span>
-                        <span class="period">/month</span>
+                        <span class="amount">Free</span>
                     </div>
                     <ul class="features-list">
                         <li>Exclusive Investment Opportunities</li>
@@ -120,14 +166,12 @@
                         <li>Early Access To Breakthrough Innovations</li>
                         <li>Private Portfolio Updates And Track Record</li>
                     </ul>
-                    <a href="#contact" class="subscribe-button">Subscribe Now</a>
+                    <a href="#contact" class="subscribe-button">Sign Up Now</a>
                 </div>
                 <div class="pricing-card elite">
-                    <div class="elite-badge">INSTITUTIONAL</div>
                     <h3>Institutional Services</h3>
                     <div class="price">
-                        <span class="amount">$450</span>
-                        <span class="period">/month</span>
+                        <span class="amount">On Request</span>
                     </div>
                     <ul class="features-list">
                         <li>Everything in Premium Access</li>
@@ -168,24 +212,24 @@
                     <div class="card">
                         <div class="card-icon"></div>
                         <h3>Artificial Intelligence</h3>
-                        <p>Machine learning, neural networks, generative AI, and autonomous systems that push the boundaries of what's possible.</p>
+                        <p>Models and learning systems that turn data into autonomous decision-making, superior to human ability. AI shifts economic value from human labor to machine intelligence at global scale.</p>
                     </div>
                     <div class="card">
                         <div class="card-icon"></div>
-                        <h3>Robotics</h3>
-                        <p>Advanced automation, humanoid robots, industrial systems, and human-machine interfaces reshaping physical industries.</p>
+                        <h3>Humanoid Robots</h3>
+                        <p>Autonomous machines bringing digital intelligence into the physical world. As robots outnumber humans, software will increasingly operate and shape the new economy.</p>
                     </div>
                     <div class="card">
                         <div class="card-icon"></div>
                         <h3>Blockchain</h3>
-                        <p>Decentralized systems, smart contracts, tokenization, and Web3 infrastructure enabling trustless coordination.</p>
+                        <p>Decentralized digital networks that provide ownership, value transfer, and trust. Blockchains allow billions of AI agents to transact with each other, creating entirely new digital economies.</p>
                     </div>
                 </div>
                 <div class="bottom-card">
                     <div class="card convergence">
                         <div class="card-icon"></div>
-                        <h3>The Convergence</h3>
-                        <p>The convergence of AI, robotics, and blockchain will fundamentally reshape how the world produces, coordinates, and creates value.<br>We invest in this exponential shift to position our portfolio for the next generation of technology-driven wealth creation.</p>
+                        <h3>The Singularity</h3>
+                        <p>The convergence of AI, Robotics, and Blockchain will lead to the Singularity - fundamentally reshaping how the world produces, coordinates, and creates value.<br>We invest in this exponential shift to position our portfolio for the next generation of technology-driven wealth creation.</p>
                     </div>
                 </div>
             </div>
@@ -197,20 +241,26 @@
             <h2>Investment Thesis</h2>
             <div class="thesis-grid">
                 <div class="thesis-item">
-                    <h4>Early Stage Focus</h4>
-                    <p>We invest in Seed and Series A companies with breakthrough technologies</p>
+                    <h4>Early-Stage Focus</h4>
+                    <p>We invest in early-stage companies where transformational technologies begin to scale and long-term value is created.</p>
                 </div>
                 <div class="thesis-item">
-                    <h4>Exponential Growth</h4>
-                    <p>Targeting markets experiencing compound technological acceleration</p>
+                    <h4>Exponential Markets</h4>
+                    <p>We target markets undergoing exponential technological change, where compounding innovation drives outsized growth.</p>
                 </div>
                 <div class="thesis-item">
-                    <h4>Strategic Value</h4>
-                    <p>Beyond capital, we provide deep technical expertise and network access</p>
+                    <h4>Strategic Capital</h4>
+                    <p>Beyond capital, we provide technical insight, market intelligence, and network access to help companies scale faster and smarter.</p>
                 </div>
             </div>
 
             <div class="portfolio-dashboard">
+                <div class="portfolio-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">+48%</span>
+                        <span class="stat-label">Avg. Annual Return</span>
+                    </div>
+                </div>
                 <h3 class="dashboard-title">Open Positions</h3>
                 <div class="positions-table">
                     <table>
